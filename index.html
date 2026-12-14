@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FOODORDER - Pemesanan Makanan</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header class="header">
+        <div class="header-inner">
+            <div class="brand">
+                <span class="brand-icon">🍔</span>
+                <div>
+                    <h1>FOODORDER</h1>
+                    <p>Digital Menu &amp; Ordering</p>
+                </div>
+            </div>
+            <div class="header-info">
+                <span>Layanan Pesan Antar &amp; Dine-In</span>
+            </div>
+        </div>
+    </header>
+
+    <nav class="navigation" aria-label="Navigasi Utama">
+        <div class="nav-inner">
+            <button class="nav-btn active" data-section="daftar-menu">Daftar Menu</button>
+            <button class="nav-btn" data-section="pesanan">
+                Pemesanan <span id="navCartBadge" class="nav-badge" hidden>0</span>
+            </button>
+            <button class="nav-btn" data-section="pembayaran">Pembayaran</button>
+            <button class="nav-btn" data-section="kelola">Kelola Menu</button>
+        </div>
+    </nav>
+
+    <main class="container">
+        <section id="daftar-menu" class="page-section active">
+            <div class="section-heading">
+                <div>
+                    <h2>Daftar Menu</h2>
+                    <p>Pilih hidangan dan minuman favoritmu.</p>
+                </div>
+                <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+                    <span id="menuCount" class="menu-count">0 Menu</span>
+                    <button type="button" id="quickAddMenuBtn" class="primary-btn small-btn">+ Tambah Menu</button>
+                </div>
+            </div>
+
+            <div class="filter-bar">
+                <div class="search-box">
+                    <span class="search-icon">🔍</span>
+                    <input type="text" id="searchMenu" placeholder="Cari nama menu...">
+                </div>
+                <select id="categoryFilter" aria-label="Filter Kategori">
+                    <option value="Semua">Semua Kategori</option>
+                    <option value="Makanan">Makanan</option>
+                    <option value="Minuman">Minuman</option>
+                    <option value="Camilan">Camilan</option>
+                </select>
+            </div>
+
+            <div id="menuList" class="menu-grid"></div>
+        </section>
+
+        <section id="pesanan" class="page-section">
+            <div class="section-heading">
+                <div>
+                    <h2>Keranjang Pesanan</h2>
+                    <p>Atur jumlah item sebelum melanjutkan ke pembayaran.</p>
+                </div>
+            </div>
+
+            <div class="panel">
+                <div id="cartList"></div>
+
+                <div class="cart-summary">
+                    <span>Total Pesanan</span>
+                    <strong id="cartTotal">Rp0</strong>
+                </div>
+
+                <button id="goPayment" class="primary-btn">Lanjut ke Pembayaran</button>
+            </div>
+        </section>
+
+        <section id="pembayaran" class="page-section">
+            <div class="section-heading">
+                <div>
+                    <h2>Pembayaran</h2>
+                    <p>Periksa rincian dan total pembayaran pesananmu.</p>
+                </div>
+            </div>
+
+            <div class="panel payment-panel">
+                <h3>Ringkasan Pembayaran</h3>
+                <div id="paymentItemsDetail"></div>
+
+                <div class="payment-row">
+                    <span>Jumlah Item</span>
+                    <strong id="paymentItems">0</strong>
+                </div>
+
+                <div class="payment-row total-row">
+                    <span>Total Bayar</span>
+                    <strong id="paymentTotal">Rp0</strong>
+                </div>
+
+                <div class="form-group">
+                    <label for="paymentMethod">Metode Pembayaran</label>
+                    <select id="paymentMethod">
+                        <option value="Tunai">Tunai</option>
+                        <option value="QRIS">QRIS</option>
+                        <option value="Transfer Bank">Transfer Bank</option>
+                        <option value="E-Wallet">E-Wallet</option>
+                    </select>
+                </div>
+
+                <button id="confirmPayment" class="primary-btn">Konfirmasi Pembayaran</button>
+                <p id="paymentMessage"></p>
+                <div id="transactionSummary"></div>
+            </div>
+
+            <div class="panel">
+                <h3>Riwayat Transaksi</h3>
+                <div id="historyList"></div>
+            </div>
+        </section>
+
+        <section id="kelola" class="page-section">
+            <div class="section-heading">
+                <div>
+                    <h2>Kelola Menu</h2>
+                    <p>Tambah, ubah, atau hapus data menu makanan dan minuman.</p>
+                </div>
+                <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                    <button type="button" id="focusNewMenuBtn" class="primary-btn small-btn">+ Form Tambah Menu</button>
+                    <button type="button" id="resetDefaultMenusBtn" class="secondary-btn small-btn">Reset Menu Default</button>
+                </div>
+            </div>
+
+            <div class="panel">
+                <h3 id="formTitle">Tambah Menu Baru</h3>
+                <form id="menuForm">
+                    <input type="hidden" id="menuId">
+
+                    <div class="form-group">
+                        <label for="menuName">Nama Menu</label>
+                        <input type="text" id="menuName" placeholder="Contoh: Nasi Goreng Spesial" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="menuPrice">Harga (Rp)</label>
+                        <input type="number" id="menuPrice" placeholder="Contoh: 15000" min="1" step="1" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="menuCategory">Kategori</label>
+                        <select id="menuCategory">
+                            <option value="Makanan">Makanan</option>
+                            <option value="Minuman">Minuman</option>
+                            <option value="Camilan">Camilan</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="menuDescription">Deskripsi Menu (Opsional)</label>
+                        <input type="text" id="menuDescription" placeholder="Contoh: Nasi goreng rempah dengan telur mata sapi">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="menuImageFile">Upload Foto Menu (Dari File Perangkat)</label>
+                        <input type="file" id="menuImageFile" accept="image/*">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="menuImageUrl">Atau Link Foto Menu (URL Gambar)</label>
+                        <input type="url" id="menuImageUrl" placeholder="https://images.unsplash.com/...">
+                    </div>
+
+                    <div id="imagePreviewWrapper" class="image-preview-wrapper" hidden>
+                        <img id="imagePreview" alt="Preview Foto Menu">
+                        <button type="button" id="clearImageBtn" class="small-btn secondary-btn">Hapus Foto Pilihan</button>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" id="saveMenu" class="primary-btn">Simpan Menu</button>
+                        <button type="button" id="cancelEdit" class="secondary-btn" hidden>Batal</button>
+                    </div>
+                </form>
+            </div>
+
+            <div class="panel">
+                <h3>Daftar Menu Tersimpan</h3>
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>No</th>
+                                <th>Foto</th>
+                                <th>Nama Menu</th>
+                                <th>Kategori</th>
+                                <th>Harga</th>
+                                <th>Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="manageMenuList"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Modal Detail Menu -->
+    <div id="detailModal" class="modal-backdrop" hidden>
+        <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalMenuTitle">
+            <button type="button" id="closeDetailModal" class="modal-close" aria-label="Tutup">&times;</button>
+            <div class="modal-image-wrap">
+                <img id="modalMenuImage" alt="">
+                <span id="modalMenuCategory" class="category-badge"></span>
+                <span id="modalMenuQtyBadge" class="qty-badge" hidden>1x</span>
+            </div>
+            <div class="modal-body">
+                <h3 id="modalMenuTitle"></h3>
+                <p id="modalMenuPrice" class="menu-price"></p>
+                <p id="modalMenuDesc" class="modal-desc"></p>
+                <div class="modal-actions">
+                    <button type="button" id="modalAddCartBtn" class="primary-btn">+ Tambah Pesanan</button>
+                    <button type="button" id="modalCloseBtn" class="secondary-btn">Tutup</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <p>FOODORDER &copy; 2026 - Sistem Pemesanan Makanan</p>
+    </footer>
+
+    <script src="config/development.js"></script>
+    <script src="config/testing.js"></script>
+    <script src="config/production.js"></script>
+    <script src="js/script.js"></script>
+</body>
+</html>
