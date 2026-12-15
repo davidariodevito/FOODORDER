@@ -777,13 +777,9 @@ function calculateSubtotal(item) {
 }
 
 function calculateTotal() {
-    return cart.reduce((total, item) => {
-        return total + calculateSubtotal(item);
-    }, 0);
-}
-
-function calculateTotal() {
-    return cart.reduce((total, item) => total + calculateSubtotal(item), 0);
+    return cart
+        .map(item => calculateSubtotal(item))
+        .reduce((total, subtotal) => total + subtotal, 0);
 }
 
 function renderCart() {
