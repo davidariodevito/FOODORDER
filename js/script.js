@@ -1,4 +1,11 @@
-const defaultMenus = [
+const APP_ENV = "development";
+
+const activeConfig = window.FOODORDER_CONFIGS[APP_ENV];
+
+console.log("FOODORDER Environment:", activeConfig.environment);
+console.log("Debug Mode:", activeConfig.debug);
+
+const defaultMenus = [ 
     // ================= 20 MAKANAN =================
     {
         id: 1,
