@@ -755,7 +755,31 @@ document.getElementById("modalAddCartBtn").addEventListener("click", () => {
 });
 
 function calculateSubtotal(item) {
-    return Number(item.price) * Number(item.quantity);
+    const price = Number(item.price);
+    const quantity = Number(item.quantity);
+
+    if (
+        !Number.isSafeInteger(price) ||
+        price <= 0 ||
+        !Number.isSafeInteger(quantity) ||
+        quantity <= 0
+    ) {
+        return 0;
+    }
+
+    const subtotal = price * quantity;
+
+    if (!Number.isSafeInteger(subtotal)) {
+        return 0;
+    }
+
+    return subtotal;
+}
+
+function calculateTotal() {
+    return cart.reduce((total, item) => {
+        return total + calculateSubtotal(item);
+    }, 0);
 }
 
 function calculateTotal() {
