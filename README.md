@@ -107,5 +107,3 @@ Pengembangan dilakukan untuk menerapkan pengelolaan kode program menggunakan Git
 ---
 
 *FOODORDER — Sistem Informasi Pemesanan Makanan.*
-
-Catatan sementara untuk pengujian rollback.
