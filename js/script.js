@@ -759,7 +759,13 @@ function calculateSubtotal(item) {
 }
 
 function calculateTotal() {
-    return cart.reduce((total, item) => total + calculateSubtotal(item), 0);
+    let total = 0;
+
+    for (const item of cart) {
+        total += calculateSubtotal(item);
+    }
+
+    return total;
 }
 
 function renderCart() {
